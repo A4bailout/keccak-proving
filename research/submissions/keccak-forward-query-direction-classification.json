@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak one-call preimage: forward query beats inverse iff z<=f and f<N, exact value (formal)",
+  "claim": "Contribution.result: for a pinned EthLib one-call permutation game with N=|A|>=2, encoding image size z and target fibre size f, there is an adversary using exactly one forward query and zero inverse queries whose exact preimage advantage is (f*(N-1)+(N-f)*f)/(N*(N-1)); compared with the credited one-inverse-query value (z*(N-1)+(N-z)*(f-1))/(N*(N-1)), forward beats inverse iff z<=f and f<N, inverse beats forward iff f+1<z and f<N, and equality holds iff z=f+1 or f=N.",
+  "novelty": "Three-proof (a)+(c): credited #4648 limitations state exact \"No optimality claim is made for more queries or for adversaries mixing forward and inverse calls.\" Question-type change from the exact value of one inverse-query adversary to classification of ALL parameter regimes (N,z,f, two distinct encodings) for query direction: an explicit one-forward-query, zero-inverse-query adversary in the pinned EthLib one-call game has exact preimage advantage (f*(N-1)+(N-f)*f)/(N*(N-1)), and against the credited inverse value (z*(N-1)+(N-z)*(f-1))/(N*(N-1)) forward strictly beats inverse iff z<=f and f<N, inverse strictly beats forward iff f+1<z and f<N, equality iff z=f+1 or f=N. Priced threshold in root: in the Keccak-256 regime z<=2^1088 << f=2^1344 the forward direction is the better one-query attack, so the one-query budget goes forward, not to extraction. Nearest credited #4648 one inverse exact, #4642 duplex second layer, #4640 theta sector. Nearest rejected #4649 theta graph merit0 and classical spectrum family #4366/#4399/#4417/#4446/#4497; this root is EthLib preimageAdvantage over a concrete adversary with query bounds, not abstract counting. Fresh duplicate search totals 8/0/6/3 incomplete=false, nearest #863 closed two-call distinguisher, none forward-query exact value or direction classification. Harsh novelty 1.",
+  "prior_art": [],
+  "research_direction": "One-call query-direction classification closing the credited forward/inverse mixing limitation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "keccak-proving track repository",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Track repository; credited limitation quoted exact in novelty, nearest credited and rejected named there.",
+        "priority_evidence": "Fresh duplicate search 2026-12-26 totals 8/0/6/3 incomplete=false; nearest #863 closed two-call distinguisher, none forward-query exact value or direction classification."
+      }
+    ],
+    "discovery_basis": "Limitation-mining anchor written before building. Built locally, compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, no sorry, canonical about 16752, triviality pred 0/7."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-forward-query-direction-classification.json",
+    "reproduce": "pnp check research/submissions/keccak-forward-query-direction-classification.json --lean (no dependencies; Contribution.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "One query in one direction only, two distinct encodings, abstract pinned EthLib one-call game; no multi-query, mixing-optimality, full Keccak-f, sponge or circuit claim. Comparison value is the credited inverse formula, not a new inverse adversary."
+}
