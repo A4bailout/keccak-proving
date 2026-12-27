@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi all-conditions differential: never biased, determinism iff live inputs fixed (formal)",
+  "claim": "KecChiCondAll.result: for pinned EthLib KeccakBits chi, every output position j, row difference a and partial assignment c fixing any number of the five row input bits at any positions and values, the flip count of the chi output bit over conditioned row inputs is exactly 0, exactly half, or all conditioned inputs, never biased; deterministic (0 or all) iff (a at j+2 is false or c fixes j+1) and (a at j+1 is false or c fixes j+2). Conditional-differential advantage is exactly 0 unless deterministic, and when both nonlinear difference bits are set determinism needs both nonlinear inputs fixed, so one condition never suffices in that regime.",
+  "novelty": "Three-proof (a)+(c). Credited #4499 limitations state exact: \"One chi layer and one-bit row conditions only; no multi-condition, full-round, theta/rho/pi, sponge or key-recovery claim.\" Question-type change from one-bit condition balancedness to classification of ALL condition sets: every partial assignment c : Fin 5 -> Option Bool, every difference a and position j, flip count exactly 0, half or all, with exact determinism frontier iff both live nonlinear coefficients are fixed. Mechanism: flip indicator is affine in x_{j+1}, x_{j+2} with coefficients a_{j+2}, a_{j+1}; a free live coordinate pairs flips with non-flips. Priced consequence in root claim: advantage exactly 0 unless deterministic; both nonlinear difference bits set forces 2 fixed inputs minimum for determinism. Contrast inverse chi #4563 fractional bias: forward chi never biases at any condition count. Duplicate search 2026-12-27 totals 4/4/1/0/4 incomplete=false; nearest credited #4499 one-condition slice, nearest rejected #2445 joint-output-difference k-condition cap merit0 (different question: whole output difference cap, not single-bit exact trichotomy and determinism iff).",
+  "prior_art": [
+    {
+      "reference": "Merged PR #4499 exact conditional-differential frontier of EthLib Keccak chi layer in https://github.com/MuncleUscles/keccak-proving",
+      "relationship": "One-bit row conditions only, states no multi-condition claim. This bundle classifies all condition sets with exact determinism frontier."
+    },
+    {
+      "reference": "Closed unmerged PR #2445 k conditioned bits cap in https://github.com/MuncleUscles/keccak-proving",
+      "relationship": "Joint whole-output-difference probability cap by condition count k, merit-rejected; different question from single-bit exact 0/half/all trichotomy and determinism iff over all partial assignments."
+    },
+    {
+      "reference": "Closed PR #4563 inverse chi conditional differential in https://github.com/MuncleUscles/keccak-proving",
+      "relationship": "Inverse chi has fractional bias; forward chi classified here never biases under any input-bit conditioning."
+    }
+  ],
+  "research_direction": "Exact conditional-differential law for forward Keccak chi under arbitrary input-bit conditioning, closing credited #4499 multi-condition limitation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "keccak-proving track repository",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Track repository; credited #4499 limitation quoted exact in novelty; root uses upstream chi and xy declarations.",
+        "priority_evidence": "Duplicate search 2026-12-27 totals 4/4/1/0/4 incomplete=false on measured candidate; nearest credited #4499 one-condition slice."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Keccak chi step definition behind pinned EthLib KeccakBits model.",
+        "priority_evidence": "FIPS 202 predates this contribution."
+      }
+    ],
+    "discovery_basis": "Anchor written before build 2026-12-27: credited #4499 limitation quoted, all-condition-sets classification, priced zero advantage and two-condition determinism minimum. Built locally first, canonical 6572, evidence modelled about 20572, triviality pred 0/2, compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, imports 5, duplicate search only on measured candidate. Root uses upstream chi/xy/State declarations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-all-conditions-differential-frontier.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-all-conditions-differential-frontier.json --lean (no dependencies; KecChiCondAll.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "One chi layer, one output bit, conditions fixing row input bits of that row only; no multi-row or multi-bit joint output difference, full-round, theta/rho/pi, sponge or key-recovery claim. Row embedding in root is constant across y,z, which chi preserves row-wise."
+}
