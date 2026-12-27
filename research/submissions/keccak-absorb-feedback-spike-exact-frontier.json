@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak absorb feedback spike: P(P a + c) = b exact law, spike iff c = a + b (formal)",
+  "claim": "KecAbsorbSpike.result: for every finite elementary abelian 2-group A with N=|A|>=2 and all a b c in A, exactly (N-2)(N-2)! + (if c=a+b then N(N-2)! else 0) permutations P satisfy P(P a + c)=b. Hence chance (N-2)/(N(N-1)) off-spike, exactly 2/N iff c=a+b (target b=a+c). For Keccak-f[1600], two-block sponge feedback hits prescribed b with chance exactly 2^-1599 iff absorb c=a+b, else about 2^-1600.",
+  "novelty": "Three-proof (a)+(c). Credited #4653 limitations state exact: \"It prices the feedback pattern itself, not a full multi-block sponge transcript with absorb XORs between calls; with a nonempty cache or an intervening absorb the branch chances change.\" Question-type change from one no-absorb feedback pattern to classification over ALL starts a, ALL targets b and ALL absorb offsets c in any finite elementary abelian 2-group A, N=|A|>=2: #{P : P(P a + c)=b} = (N-2)(N-2)! + (if c=a+b then N(N-2)! else 0). Chance is (N-2)/(N(N-1)) off-spike and exactly 2/N on-spike; absorb moves the doubled spike from target a to a+c, flat base elsewhere, sum over b is N!. Priced in root: Keccak-f[1600] two-block sponge feedback hits prescribed b with chance exactly 2^-1599 iff absorb c=a+b, else about 2^-1600; nonzero absorb halves return-to-start versus the no-absorb 2^-1599. Nearest credited #4653 (c=0 slice) and #4690 output-fibre collision (different question). Nearest rejected #4665 one-call optimality merit0, #4649 theta merit0, spectrum family merit0; closed-unmerged #4676 three chained calls has no absorb and a different law. Harsh novelty 1.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #4653 permutation feedback return frontier in https://github.com/MuncleUscles/keccak-proving",
+      "relationship": "Prices no-absorb chained calls and states absorb changes branch chances without giving the law; this bundle classifies all a,b,c with absorb offset and locates the spike iff c=a+b."
+    },
+    {
+      "reference": "Closed unmerged PR #4676 three chained permutation calls in https://github.com/MuncleUscles/keccak-proving",
+      "relationship": "Three no-absorb chained calls, different law; no absorb offset or spike-location classification."
+    }
+  ],
+  "research_direction": "Absorb-offset feedback law for chained Keccak sponge permutation calls, closing credited #4653 absorb limitation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "keccak-proving track repository",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Track repository; credited #4653 limitation quoted exact in novelty.",
+        "priority_evidence": "Duplicate search 2026-12-27 totals 1/0/0/2 incomplete=false, rechecked same hour before filing; nearest credited #4653 no-absorb slice, #4676 closed no-absorb three calls."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Keccak sponge absorb construction and Keccak-f[1600] state xor priced in root.",
+        "priority_evidence": "FIPS 202 predates this contribution."
+      }
+    ],
+    "discovery_basis": "Anchor written before build 2026-12-27: credited #4653 limitation quoted, all-(a,b,c) classification, priced 2^-1599 spike. Built locally first, canonical 5256, evidence modelled about 19256, triviality pred 0/1, compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, imports 3, duplicate search only on measured candidate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-absorb-feedback-spike-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/keccak-absorb-feedback-spike-exact-frontier.json --lean (no dependencies; KecAbsorbSpike.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Uniform permutation count on a finite elementary abelian 2-group, two calls with one absorb xor offset between them; no nonempty-cache lazy-oracle transcript, rate/capacity split, padding, or full Keccak-f round claim. Keccak pricing is the |A|=2^1600 instantiation of the exact count."
+}
