@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "One-bit advice digest guessing: exact (F+F2)/N optimum, inverse-query threshold (formal)",
+  "claim": "One theorem, Contribution.result, over pinned EthLib oneCallHash. Fix encoding h, output map o into D, message q, N=|A|>=2, modal fibre size F at d0, and F2 the largest fibre size off d0 (0 if none). A strategy receives one advice bit a(pi) about the uniform permutation and guesses oneCallHash h o pi q by g of the bit. Every advice and guess pair succeeds with probability at most (F+F2)/N and at most 1, and some pair attains (F+F2)/N. For every distinct e0,e1 some advice and guess with g true=e0 and g false=e1 attain exactly (K e0+K e1)/N, K fibre sizes. Zero advice guessing d succeeds with probability exactly K d/N. The optimum equals F/N+F2/N; it is strictly above the one-inverse-query value (F+1)/N when F2>=2, equal when F2=1, and below when F2=0. Advice buys nothing over F/N for all strategies iff F2=0.",
+  "novelty": "Three-proof (1)+(3): credited #4895 limitation states fibre-moment forms and other advice uses are not claimed; there one bit only selects a colliding pair. Changed observable and mechanism: one bit about the permutation itself selects a digest guess for oneCallHash, so each guess value wins only on its own fibre and two values cover at most two fibres. Complete classification of all advice and guess pairs: success at most (F+F2)/N and at most 1, optimum attained, every distinct pair e0,e1 sharp at (K e0+K e1)/N, zero-advice fibre law exact. Priced consequence in root: advice beats zero advice by exactly F2/N and against the credited #4917 one-inverse-query optimum (F+1)/N it wins iff F2>=2, ties iff F2=1, loses iff F2=0; advice buys nothing iff F2=0. Corpus 2026-12-28 in MuncleUscles/keccak-proving, incomplete false: one-bit advice digest guessing 0, advice digest guessing 0, one-bit advice guessing 0, advice guessing oneCallHash 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4895",
+      "relationship": "Credited one-bit advice collision frontier; its limitations state other advice uses are not claimed and the bit there selects a colliding pair. Here the bit is about the permutation and selects a digest guess, a different game with a two-fibre optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4917",
+      "relationship": "Credited one inverse query digest guessing optimum (F+1)/N. This submission prices non-uniform one-bit advice against that oracle access exactly: advice wins iff F2>=2, ties iff F2=1, loses iff F2=0."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib",
+      "relationship": "Pinned upstream library providing oneCallHash and lazy permutation machinery. Upstream has no advice digest-guessing game."
+    }
+  ],
+  "research_direction": "One-call Keccak permutation-oracle security: exact value of non-uniform advice versus oracle access for digest guessing.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchor priced before build from credited #4895 quoted limitation excluding other advice uses. Corpus searches 2026-12-28 in MuncleUscles/keccak-proving, incomplete false: one-bit advice digest guessing 0, advice digest guessing 0, one-bit advice guessing 0, advice guessing oneCallHash 0. Successor reprice after #4917 credited merge: mechanism stays advice partition of permutations, not an inverse query, optimum (F+F2)/N with exact F2 threshold against (F+1)/N. Proof: advice partitions permutations, each guess value wins only on its digest fibre, two-fibre cover bound and indicator advice sharpness. Local Lean 4.36.0 compile exit 0 unwrapped and Bundle-wrapped, axioms propext, Classical.choice, Quot.sound only, canonical pp.all measure log 12143 bytes under 32768, packaged source 10311 bytes, imports 1, dependencies [], no match or filter recursive definition.",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Pinned EthLib stack predates this contribution; oneCallHash and lazyPermImpl are pinned upstream declarations.",
+        "reference": "https://github.com/ethereum/EthLib",
+        "relationship": "Pinned upstream one-call permutation hash whose advice digest-guessing optimum is computed exactly here.",
+        "title": "EthLib Cryptography Proofs OneCallPermutation (pinned stack)"
+      },
+      {
+        "authors": [
+          "MuncleUscles keccak-proving contributors"
+        ],
+        "priority_evidence": "Credited PR #4895 merged before this contribution and states other advice uses are not claimed.",
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4895",
+        "relationship": "One-bit advice collision frontier and quoted limitation closed for digest guessing here.",
+        "title": "Exact one-bit-advice collision frontier for Keccak one-call messages"
+      },
+      {
+        "authors": [
+          "MuncleUscles keccak-proving contributors"
+        ],
+        "priority_evidence": "Credited PR #4917 merged before this filing with inverse-query optimum (F+1)/N.",
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4917",
+        "relationship": "Inverse-query optimum priced against one-bit advice in the root threshold.",
+        "title": "One inverse query digest guessing: exact (F+1)/N optimum"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-one-bit-advice-digest-guessing-two-fibre-frontier.json",
+    "reproduce": "Lean 4.36.0; compile bundle source with import EthLib.Cryptography.Proofs.OneCallPermutation, lean exits 0 unwrapped and Bundle-wrapped and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153e86300c93a138dff5c2c45a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "I anchored on the credited #4895 limitation excluding other advice uses, searched the keccak-proving corpus (zero exact advice digest-guessing hits), repriced after the credited #4917 inverse-query merge, and proved the complete one-bit advice classification: (F+F2)/N cap and sharpness, every distinct pair sharp, zero-advice fibre law, exact F2/N gain and F2 threshold against inverse access."
+  },
+  "limitations": "Deterministic one-bit advice in the one-call permutation abstraction with N>=2. Advice of more bits, adaptive queries, randomized advice and guessing digests of several messages are outside the statement. F2 is the largest fibre off the chosen modal point d0, or 0 when no other digest is attained."
+}
