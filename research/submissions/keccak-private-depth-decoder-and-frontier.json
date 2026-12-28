@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Private-depth decoder AND frontier: 2^m-m-1 gates and clog depth exact at every width",
+  "claim": "Contribution.result: for every width m, in the affine/AND model (XOR/NOT free, each AND gate a product of two affine combinations of the constant, the m input bits and strictly lower-depth gates, outputs affine combinations), every decoder computing all thermometer active bits a_i(d)=[i<d] for i<2^m-1 with k gates and AND-depth at most D satisfies 2^m-m-1<=k and Nat.clog 2 m<=D; and one decoder attains k=2^m-m-1 at D=Nat.clog 2 m simultaneously, with decoded active bits making the pinned EthLib keccak256 climb equal the fixed-depth climb for every depth, layers and leaf. At m=5: exactly 26 AND gates in 3 AND layers.",
+  "novelty": "Credited #4842 limitations state exact: \"the decoder's AND-gate cost and routing are not priced\"; credited #4835 states deriving active bits from a binary-encoded private depth with a shared decoder is not formalized or priced, with active bits as free inputs and 512 mux AND gates per layer. This closes that priced quantity at every width m, not one capacity: in the affine/AND model every decoder of all thermometer active bits a_i(d)=[i<d] uses at least 2^m-m-1 AND gates at any depth and AND-depth at least Nat.clog 2 m at any gate count, and the monomial basis attains both together, so the gate optimum costs no extra depth. Two distinct obstacles: dimension (affine span must contain every delta function) for count, algebraic degree with cube-sum detection (top active bit is the degree-m monomial, depth-D gates degree at most 2^D) for depth. Priced consequence: selector validity at capacity 31 costs exactly 26 AND gates in 3 AND layers once, against 512 mux AND gates per layer in #4835, and decoded bits make the pinned EthLib keccak256 climb equal the fixed-depth climb. Nearest credited #4842 width dichotomy (input bits, no gate count), #4835 selector semantics, #4274 depth-one inner-product AND frontier exact at every width (single output, depth one only). Duplicate search 2026-12-28 totals 0/2/2/0 incomplete=false; nearest #4842 read inside files, #4400/#513/#781 different objects.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4842",
+      "relationship": "Credited closest precedent: private-depth selector width dichotomy, binary decoder attains log width. Its limitations state the decoder AND-gate cost and routing are not priced; this prices AND count and AND-depth exactly at every width."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4835",
+      "relationship": "Credited variable-depth Merkle path circuit: active bits are circuit inputs, deriving them from binary-encoded private depth with a shared decoder is not formalized or priced, 512 mux AND gates per layer. This is the shared decoder frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4274",
+      "relationship": "Credited depth-one inner-product AND frontier exact at every width, single output at depth one only. This is multi-output thermometer decoding with simultaneous count and depth optima at all widths."
+    }
+  ],
+  "research_direction": "keccak: exact AND count and AND-depth frontier for the shared private-depth decoder over pinned keccak256, all widths",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4842",
+        "title": "Private Merkle depth needs log-width input: selector width dichotomy, binary decoder attains it, aliasing unreachable",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Limitations-stated gap: decoder AND-gate cost not priced. This closes it with the simultaneous count-plus-depth frontier at every width.",
+        "priority_evidence": "Credited #4842 and #4835 read inside files 2026-12-28; limitations quoted exact in novelty and artifact header."
+      }
+    ],
+    "discovery_basis": "Limitations of credited #4842/#4835 read inside files; built locally generalising the capacity-31 build to all widths, compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, canonical 23573, triviality pred 0/2, duplicate totals 0/2/2/0 incomplete=false."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-private-depth-decoder-and-frontier.json",
+    "reproduce": "pnp check research/submissions/keccak-private-depth-decoder-and-frontier.json --lean (no dependencies; Contribution.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Affine/AND model only: XOR and NOT are free, XOR-gate count and routing are not priced, and attainment is at capacity 2^m-1 for each width m (lower bounds are for every decoder in the model at that width). The climb composition is over the pinned EthLib keccak256 node hash with sibling order by path bit; commitment/read costs of a surrounding proof system are out of scope."
+}
