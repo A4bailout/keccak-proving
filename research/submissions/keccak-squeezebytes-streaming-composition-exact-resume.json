@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "SqueezeBytes streaming composition: chunked equals one-shot, exact resume state (formal)",
+  "claim": "One theorem, Contribution.result, over pinned EthLib Internal.squeezeBytes. For every state step f, rate with 0<rate, split n+m, state S, starting byte position p<rate and output buffer out, squeezing n+m bytes in one call equals squeezing n bytes then resuming for m bytes from state iter f ((p+n)/rate) S at position (p+n)%rate, where iter is the k-fold iterate of f. This covers every chunk split, including a first chunk ending exactly at a block boundary, where the first call stops before applying f and the resume state has advanced by exactly one further f. The exact resume permutation count is (p+n)/rate and the exact resume position is (p+n)%rate.",
+  "novelty": "Three-proof (2)+(3): corpus firstness on the operational pinned object Internal.squeezeBytes plus priced consequence in the root. Corpus 2026-12-29 in MuncleUscles/keccak-proving, incomplete false: squeezeBytes composition 0, squeezeBytes streaming 0, squeezeBytes chunked 0, squeezeBytes 8 total with nearest #4497 injectivity threshold and #2243 output aliasing, neither states a composition or resume law. New obstacle: a chunk ending exactly at a block boundary stops before applying f, so the resume state is not the state the first chunk ended in. Complete all-cases law for every f, rate>0, p<rate, split n+m, state and output buffer: chunked squeezing equals one-shot, resume state exactly iter f ((p+n)/rate) S and resume position exactly (p+n)%rate. Priced consequence: a streaming XOF reader applies exactly (p+n)/rate permutation calls to resume after n bytes, no extra or missing call at any boundary, so incremental SHAKE output needs no re-squeeze.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4497",
+      "relationship": "Exact squeezeBytes injectivity threshold at 200 bytes. It classifies when squeezed output determines the state; it states no composition law for split squeezing and no resume state or position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2243",
+      "relationship": "KeccakBits squeeze aliasing and output period. Different object and observable; no squeezeBytes streaming composition or exact resume advance count."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib",
+      "relationship": "Pinned upstream library providing Internal.squeezeBytes. Its docstring assumes 0<rate and p<rate and states no composition law."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 sponge squeezing phase, Algorithm 8 steps 8 to 10, which Internal.squeezeBytes implements byte at a time."
+    }
+  ],
+  "research_direction": "Keccak sponge squeezing as a streaming XOF: exact composition and resume laws for incremental output generation.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchor priced before build: priced consequence in root plus corpus firstness on Internal.squeezeBytes. Corpus searches 2026-12-29 in MuncleUscles/keccak-proving, incomplete false: squeezeBytes composition 0, squeezeBytes streaming 0, squeezeBytes chunked 0, squeezeBytes split 2 (nearest #4497), squeezeBytes 8 total. Proof by induction on the first chunk length, splitting at the block boundary; the boundary case where the first chunk ends exactly at rate and stops before applying f is the sharp case. Local Lean 4.36.0 compile exit 0 unwrapped and Bundle-wrapped, axioms propext and Quot.sound only, canonical pp.all measure log 1237 bytes under 32768, packaged source 3329 bytes, imports 1, dependencies [], single equality root triviality modelled fallen 0 of 1, local iterate defined by explicit Nat.rec with no match or filter recursive definition.",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Pinned EthLib stack predates this contribution; Internal.squeezeBytes is a pinned upstream declaration.",
+        "reference": "https://github.com/ethereum/EthLib",
+        "relationship": "Pinned upstream squeezeBytes whose streaming composition law is proved here.",
+        "title": "EthLib Cryptography Hash Keccak Shake (pinned stack)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "FIPS 202 published 2015, before this contribution.",
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "relationship": "Sponge squeezing phase specification implemented by squeezeBytes.",
+        "title": "FIPS 202 SHA-3 Standard"
+      },
+      {
+        "authors": [
+          "MuncleUscles keccak-proving contributors"
+        ],
+        "priority_evidence": "PR #4497 closed before this filing.",
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4497",
+        "relationship": "Nearest squeezeBytes record, injectivity threshold, no composition law.",
+        "title": "Exact Keccak squeeze threshold"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-squeezebytes-streaming-composition-exact-resume.json",
+    "reproduce": "Lean 4.36.0; compile bundle source with import EthLib.Cryptography.Hash.Keccak.Shake, lean exits 0 unwrapped and Bundle-wrapped and #print axioms Contribution.result reports only propext and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "I anchored on the priced streaming consequence and corpus firstness for Internal.squeezeBytes composition, built and measured the candidate locally before duplicate search, and proved the complete chunked-equals-one-shot law for every split with exact resume state iter f ((p+n)/rate) S and position (p+n)%rate, including the sharp boundary chunk that stops before applying f."
+  },
+  "limitations": "The law is for the byte-at-a-time Internal.squeezeBytes with 0<rate and starting position p<rate, the upstream docstring assumptions, for an arbitrary state step f. It does not by itself state a SHAKE256 incremental API law, absorb-phase composition, or any security property of keccakF."
+}
